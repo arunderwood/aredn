@@ -327,3 +327,27 @@
  		;;
  	hiwifi,hc6361|\
  	xiaomi,mi-router-4q|\
+--- a/target/linux/ath79/generic/base-files/etc/board.d/02_network
++++ b/target/linux/ath79/generic/base-files/etc/board.d/02_network
+@@ -196,12 +196,20 @@
+ 	nec,wg2200hp|\
+ 	tplink,archer-c5-v1|\
+ 	tplink,archer-c7-v1|\
+-	tplink,archer-c7-v2|\
+ 	tplink,tl-wdr4900-v2|\
+ 	tplink,tl-wdr7500-v3)
+ 		ucidef_add_switch "switch0" \
+ 			"0u@eth1" "2:lan" "3:lan" "4:lan" "5:lan" "6u@eth0" "1:wan"
+ 		;;
++	tplink,archer-c7-v2)
++		# eth0 (switch port 6) is the only CPU port in use. eth1 has the
++		# same MAC as the 2.4 GHz radio, and LQM tracks neighbours by MAC,
++		# so a DtD link and an RF link from this node must not share one.
++		# Role order sets the VLAN IDs: wan=1, dtdlink=2, lan=3.
++		ucidef_add_switch "switch0" \
++			"6@eth0" "1:wan" "5t:dtdlink" "2:lan" "3:lan" "4:lan"
++		ucidef_set_interface "wifi" device "wlan0" protocol "static"
++		;;
+ 	buffalo,bhr-4grv|\
+ 	buffalo,wzr-hp-g450h)
+ 		ucidef_add_switch "switch0" \

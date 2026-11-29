@@ -124,6 +124,24 @@
       }
     }
   },
+  "tp-link archer c7 v2": {
+    "name": "TP-Link Archer C7 v2 (AC1750)",
+    "wlan0": {
+      "maxpower": 21,
+      "chanpower": {
+        "64": 16
+      },
+      "exclude_bandwidths": [ 5 ],
+      "antenna": {
+        "description": "5 dBi Omni",
+        "gain": 5,
+        "beamwidth": 360
+      }
+    },
+    "wlan1": {
+      "maxpower": 25
+    }
+  },
   "tp-link cpe210 v1": {
     "maxpower": 23,
     "chanpower": {

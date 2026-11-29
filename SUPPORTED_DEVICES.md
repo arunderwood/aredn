@@ -118,6 +118,7 @@ PicoStation M2 || 2 | ath79 | tiny (2) | ubnt_picostation-m | 32MB | untested | 
 ## TP-Link
 Model | SKUs | Band | Target | Subtarget | Image | RAM | Stability | Status
 :------ | :----: | :----: | :------: | :---------: | :-----: | :---: | :---------: | :------
+TPLink Archer C7 v2 | Archer C7 V2 | 2 & 5 | ath79 | generic | tplink_archer-c7-v2 | 128MB | untested | nightly
 TPLink CPE210 v1.X || 2 | ath79 | generic | tplink_cpe210-v1 | 64MB | stable | released
 TPLink CPE210 v2.0 || 2 | ath79 | generic | tplink_cpe210-v2 | 64MB | stable | released
 TPLink CPE210 v3.0 || 2 | ath79 | generic | tplink_cpe210-v3 | 64MB | untested | released
