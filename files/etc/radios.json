@@ -128,9 +128,6 @@
     "name": "TP-Link Archer C7 v2 (AC1750)",
     "wlan0": {
       "maxpower": 21,
-      "chanpower": {
-        "64": 16
-      },
       "exclude_bandwidths": [ 5 ],
       "antenna": {
         "description": "5 dBi Omni",
